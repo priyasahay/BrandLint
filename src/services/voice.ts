@@ -40,6 +40,12 @@ function analyzeSection(text: string) {
   return { sentences, words, uniqueWords, sentenceLengths, iCount, youCount, passiveMatches, activeMatches };
 }
 
+/**
+ * Measures rhythm, vocabulary richness, active voice, audience focus, formality and consistency.
+ * @param page - Scraped page whose text sections are analyzed in document order.
+ * @returns Voice scores, a summary and the underlying measurements. Fewer than 100
+ *   characters of joined text produce default scores and an insufficient-text summary.
+ */
 export function analyzeVoice(page: ScrapedPage): VoiceFingerprint {
   const fullText = page.textSections.map(s => s.text).join(' ');
 
