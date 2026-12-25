@@ -97,6 +97,12 @@ function matchesKeyword(word: string, keyword: string): boolean {
   return w === k || (k.length >= 5 && w.startsWith(k));
 }
 
+/**
+ * Ranks brand archetypes by the fraction of their keywords found on the page.
+ * @param page - Scraped title, description, headings, text sections and calls to action.
+ * @returns The primary and secondary matches, full ranking and confidence in the lead.
+ *   The top score is normalized to 100 unless no keywords match, in which case all scores are zero.
+ */
 export function detectArchetype(page: ScrapedPage): ArchetypeResult {
   const allText = [
     page.title,

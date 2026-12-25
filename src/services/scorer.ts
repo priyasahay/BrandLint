@@ -5,6 +5,11 @@ const ACTION_VERBS = /\b(built|designed|led|launched|created|developed|architect
 const TASK_WORDS = /\b(responsible for|worked on|helped with|assisted|participated|involved in|duties include)\b/i;
 const CREDIBILITY_KEYWORDS = /\b(certified|award|recognized|featured in|published|speaker|contributor|open.?source|patent)\b/i;
 
+/**
+ * Scores clarity, impact, credibility, attention and actionability on a 0–100 scale.
+ * @param page - Scraped portfolio content, metadata and page structure.
+ * @returns The five scores, their rounded mean (`overall`) and a list of issues tagged by dimension.
+ */
 export function scorePortfolio(page: ScrapedPage): { scores: BrandScore; issues: BrandIssue[] } {
   const issues: BrandIssue[] = [];
 
